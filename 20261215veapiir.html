@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erakondade reitingud küsitlusperioodil 7.–14. detsember 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    font-weight: 400 !important;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #111111;
+    font-family: 'Fira Sans Condensed', sans-serif;
+    font-weight: 400 !important;
+    width: 100%;
+  }
+  .chart-wrap {
+    width: 100%;
+    max-height: 665px;
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+  .chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .chart-title {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    color: #111111;
+    font-weight: 400 !important;
+  }
+  .moe-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #4A4A4A;
+    white-space: nowrap;
+    font-weight: 400 !important;
+  }
+  .bars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    height: 40px;
+  }
+  .party-label {
+    width: 125px;
+    flex-shrink: 0;
+    padding-right: 12px;
+    text-align: right;
+    font-size: 15px;
+    color: #111111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 400 !important;
+  }
+  .bar-track {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .bar-fill:hover {
+    opacity: 0.9;
+  }
+  .bar-pct-inside {
+    font-size: 15px;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    font-weight: 400 !important;
+  }
+  .bar-pct-outside {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    font-weight: 400 !important;
+  }
+  .moe-hit {
+    position: absolute;
+    top: 50%;
+    height: 22px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    z-index: 4;
+  }
+  .moe-line {
+    width: 100%;
+    height: 2px;
+    background: #4A4A4A;
+    display: block;
+  }
+  .moe-cap {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 12px;
+    background: #4A4A4A;
+  }
+  .moe-cap-left { left: 0; }
+  .moe-cap-right { right: 0; }
+  .moe-dot {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4A4A4A;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .chart-footer {
+    margin-top: 14px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #6b7280;
+    font-weight: 400 !important;
+  }
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: #222222;
+    color: #ffffff;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -120%);
+    transition: opacity 0.12s ease;
+    z-index: 100;
+    font-weight: 400 !important;
+  }
+</style>
+</head>
+<body>
+<div class="chart-wrap">
+  <div class="chart-header">
+    <h1 class="chart-title">Erakondade reitingud küsitlusperioodil 7.&ndash;14. detsember 2026</h1>
+    <span class="moe-legend">
+      <svg width="34" height="14" viewBox="0 0 34 14" aria-hidden="true">
+        <line x1="2" y1="2" x2="2" y2="12" stroke="#4A4A4A" stroke-width="2" />
+        <line x1="2" y1="7" x2="32" y2="7" stroke="#4A4A4A" stroke-width="2" />
+        <line x1="32" y1="2" x2="32" y2="12" stroke="#4A4A4A" stroke-width="2" />
+        <circle cx="17" cy="7" r="3" fill="#4A4A4A" />
+      </svg>
+      <span>- veapiir</span>
+    </span>
+  </div>
+  <div class="bars-list">
+    
+    <div class="bar-row">
+      <div class="party-label">Keskerakond</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:80.360%;background:#027D2B;" data-bar-tip="Keskerakond: 26,8%">
+          <span class="bar-pct-inside" style="color:#FFFFFF;">26,8%</span>
+        </div>
+        <div class="moe-hit" style="left:73.763%;width:13.194%;" data-moe-tip="± 2,2%">
+          <span class="moe-cap moe-cap-left"></span>
+          <span class="moe-line"></span>
+          <span class="moe-cap moe-cap-right"></span>
+        </div>
+        <span class="moe-dot" style="left:80.360%;"></span>
+        
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="party-label">SDE</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:59.970%;background:#CE1126;" data-bar-tip="SDE: 20,0%">
+          <span class="bar-pct-inside" style="color:#FFFFFF;">20,0%</span>
+        </div>
+        <div class="moe-hit" style="left:53.973%;width:11.994%;" data-moe-tip="± 2,0%">
+          <span class="moe-cap moe-cap-left"></span>
+          <span class="moe-line"></span>
+          <span class="moe-cap moe-cap-right"></span>
+        </div>
+        <span class="moe-dot" style="left:59.970%;"></span>
+        
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="party-label">Isamaa</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:54.573%;background:#009DE0;" data-bar-tip="Isamaa: 18,2%">
+          <span class="bar-pct-inside" style="color:#FFFFFF;">18,2%</span>
+        </div>
+        <div class="moe-hit" style="left:48.876%;width:11.394%;" data-moe-tip="± 1,9%">
+          <span class="moe-cap moe-cap-left"></span>
+          <span class="moe-line"></span>
+          <span class="moe-cap moe-cap-right"></span>
+        </div>
+        <span class="moe-dot" style="left:54.573%;"></span>
+        
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="party-label">EKRE</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:37.781%;background:#2139B5;" data-bar-tip="EKRE: 12,6%">
+          <span class="bar-pct-inside" style="color:#FFFFFF;">12,6%</span>
+        </div>
+        <div class="moe-hit" style="left:32.684%;width:10.195%;" data-moe-tip="± 1,7%">
+          <span class="moe-cap moe-cap-left"></span>
+          <span class="moe-line"></span>
+          <span class="moe-cap moe-cap-right"></span>
+        </div>
+        <span class="moe-dot" style="left:37.781%;"></span>
+        
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="party-label">Reformierakond</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:37.481%;background:#FFDC00;" data-bar-tip="Reformierakond: 12,5%">
+          <span class="bar-pct-inside" style="color:#111111;">12,5%</span>
+        </div>
+        <div class="moe-hit" style="left:32.384%;width:10.195%;" data-moe-tip="± 1,7%">
+          <span class="moe-cap moe-cap-left"></span>
+          <span class="moe-line"></span>
+          <span class="moe-cap moe-cap-right"></span>
+        </div>
+        <span class="moe-dot" style="left:37.481%;"></span>
+        
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="party-label">Parempoolsed</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:17.991%;background:#ff6100;" data-bar-tip="Parempoolsed: 6,0%">
+          <span class="bar-pct-inside" style="color:#111111;">6,0%</span>
+        </div>
+        <div class="moe-hit" style="left:14.393%;width:7.196%;" data-moe-tip="± 1,2%">
+          <span class="moe-cap moe-cap-left"></span>
+          <span class="moe-line"></span>
+          <span class="moe-cap moe-cap-right"></span>
+        </div>
+        <span class="moe-dot" style="left:17.991%;"></span>
+        
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="party-label">Eesti 200</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:5.397%;background:#00C0C9;" data-bar-tip="Eesti 200: 1,8%">
+          
+        </div>
+        <div class="moe-hit" style="left:3.298%;width:4.198%;" data-moe-tip="± 0,7%">
+          <span class="moe-cap moe-cap-left"></span>
+          <span class="moe-line"></span>
+          <span class="moe-cap moe-cap-right"></span>
+        </div>
+        <span class="moe-dot" style="left:5.397%;"></span>
+        <span class="bar-pct-outside" style="left:calc(7.496% + 8px);color:#111111;">1,8%</span>
+      </div>
+    </div>
+  </div>
+  <div class="chart-footer">
+    <div>Graafika: Mirjam Mäekivi</div>
+    <div>Allikas: Emor</div>
+  </div>
+  <div class="tooltip" id="tip"></div>
+</div>
+<script>
+  (function() {
+    var tip = document.getElementById('tip');
+
+    function showTip(text, e) {
+      tip.textContent = text;
+      tip.style.left = e.clientX + 'px';
+      tip.style.top = (e.clientY - 6) + 'px';
+      tip.style.opacity = '1';
+    }
+    function hideTip() {
+      tip.style.opacity = '0';
+    }
+
+    document.querySelectorAll('.bar-fill').forEach(function(el) {
+      el.addEventListener('mouseenter', function(e) {
+        showTip(el.getAttribute('data-bar-tip'), e);
+      });
+      el.addEventListener('mousemove', function(e) {
+        showTip(el.getAttribute('data-bar-tip'), e);
+      });
+      el.addEventListener('mouseleave', hideTip);
+    });
+
+    document.querySelectorAll('.moe-hit').forEach(function(el) {
+      el.addEventListener('mouseenter', function(e) {
+        e.stopPropagation();
+        showTip(el.getAttribute('data-moe-tip'), e);
+      });
+      el.addEventListener('mousemove', function(e) {
+        e.stopPropagation();
+        showTip(el.getAttribute('data-moe-tip'), e);
+      });
+      el.addEventListener('mouseleave', function(e) {
+        e.stopPropagation();
+        hideTip();
+      });
+    });
+  })();
+</script>
+</body>
+</html>
