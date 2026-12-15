@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Party support in October, November and December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #111111;
+    font-family: 'Fira Sans Condensed', sans-serif;
+    width: 100%;
+  }
+  .chart-wrap {
+    width: 100%;
+    max-height: 440px;
+    padding: 12px 16px;
+    background: #ffffff;
+    position: relative;
+  }
+  .chart-title {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: #111111;
+  }
+  .chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .bar-rect {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .bar-rect:hover {
+    opacity: 0.85;
+  }
+  .chart-footer {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #6b7280;
+  }
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: rgba(17, 24, 39, 0.94);
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -115%);
+    transition: opacity 0.12s ease;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+</style>
+</head>
+<body>
+<div class="chart-wrap">
+  <h1 class="chart-title">Party support in <span style="color:#8fd0f2;font-weight:700">October</span>, <span style="color:#2b8ec2;font-weight:700">November</span> and <span style="color:#064d73;font-weight:700">December</span></h1>
+  <svg class="chart-svg" viewBox="0 0 650 305" role="img" aria-label="Party support in October, November and December">
+    <line x1="36" y1="216.0" x2="636" y2="216.0" stroke="#9ca3af" stroke-width="1" /><text x="28" y="220.0" text-anchor="end" fill="#6b7280" font-size="11.5">0</text><line x1="36" y1="155.4" x2="636" y2="155.4" stroke="#e5e7eb" stroke-width="1" /><text x="28" y="159.4" text-anchor="end" fill="#6b7280" font-size="11.5">10</text><line x1="36" y1="94.8" x2="636" y2="94.8" stroke="#e5e7eb" stroke-width="1" /><text x="28" y="98.8" text-anchor="end" fill="#6b7280" font-size="11.5">20</text><line x1="36" y1="34.1" x2="636" y2="34.1" stroke="#e5e7eb" stroke-width="1" /><text x="28" y="38.1" text-anchor="end" fill="#6b7280" font-size="11.5">30</text><text x="28" y="15" text-anchor="end" fill="#6b7280" font-size="11.5">%</text>
+    <rect class="bar-rect" x="47.4" y="88.7" width="19" height="127.3" rx="2" ry="2" fill="#8fd0f2" data-tip="Center Party (October): 21%" /><text x="56.9" y="209.0" transform="rotate(-90 56.9 209.0)" text-anchor="start" dominant-baseline="central" fill="#111111" font-size="11" font-weight="600" pointer-events="none">21%</text><rect class="bar-rect" x="69.4" y="64.4" width="19" height="151.6" rx="2" ry="2" fill="#2b8ec2" data-tip="Center Party (November): 25%" /><text x="78.9" y="209.0" transform="rotate(-90 78.9 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">25%</text><rect class="bar-rect" x="91.4" y="52.3" width="19" height="163.7" rx="2" ry="2" fill="#064d73" data-tip="Center Party (December): 27%" /><text x="100.9" y="209.0" transform="rotate(-90 100.9 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">27%</text><rect class="bar-rect" x="133.1" y="94.8" width="19" height="121.3" rx="2" ry="2" fill="#8fd0f2" data-tip="Social Democratic Party (October): 20%" /><text x="142.6" y="209.0" transform="rotate(-90 142.6 209.0)" text-anchor="start" dominant-baseline="central" fill="#111111" font-size="11" font-weight="600" pointer-events="none">20%</text><rect class="bar-rect" x="155.1" y="88.7" width="19" height="127.3" rx="2" ry="2" fill="#2b8ec2" data-tip="Social Democratic Party (November): 21%" /><text x="164.6" y="209.0" transform="rotate(-90 164.6 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">21%</text><rect class="bar-rect" x="177.1" y="94.8" width="19" height="121.3" rx="2" ry="2" fill="#064d73" data-tip="Social Democratic Party (December): 20%" /><text x="186.6" y="209.0" transform="rotate(-90 186.6 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">20%</text><rect class="bar-rect" x="218.8" y="100.8" width="19" height="115.2" rx="2" ry="2" fill="#8fd0f2" data-tip="Isamaa (October): 19%" /><text x="228.3" y="209.0" transform="rotate(-90 228.3 209.0)" text-anchor="start" dominant-baseline="central" fill="#111111" font-size="11" font-weight="600" pointer-events="none">19%</text><rect class="bar-rect" x="240.8" y="100.8" width="19" height="115.2" rx="2" ry="2" fill="#2b8ec2" data-tip="Isamaa (November): 19%" /><text x="250.3" y="209.0" transform="rotate(-90 250.3 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">19%</text><rect class="bar-rect" x="262.8" y="106.9" width="19" height="109.1" rx="2" ry="2" fill="#064d73" data-tip="Isamaa (December): 18%" /><text x="272.3" y="209.0" transform="rotate(-90 272.3 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">18%</text><rect class="bar-rect" x="304.5" y="131.1" width="19" height="84.9" rx="2" ry="2" fill="#8fd0f2" data-tip="Conservative People's Party (October): 14%" /><text x="314.0" y="209.0" transform="rotate(-90 314.0 209.0)" text-anchor="start" dominant-baseline="central" fill="#111111" font-size="11" font-weight="600" pointer-events="none">14%</text><rect class="bar-rect" x="326.5" y="131.1" width="19" height="84.9" rx="2" ry="2" fill="#2b8ec2" data-tip="Conservative People's Party (November): 14%" /><text x="336.0" y="209.0" transform="rotate(-90 336.0 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">14%</text><rect class="bar-rect" x="348.5" y="137.2" width="19" height="78.8" rx="2" ry="2" fill="#064d73" data-tip="Conservative People's Party (December): 13%" /><text x="358.0" y="209.0" transform="rotate(-90 358.0 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">13%</text><rect class="bar-rect" x="390.2" y="131.1" width="19" height="84.9" rx="2" ry="2" fill="#8fd0f2" data-tip="Reform Party (October): 14%" /><text x="399.7" y="209.0" transform="rotate(-90 399.7 209.0)" text-anchor="start" dominant-baseline="central" fill="#111111" font-size="11" font-weight="600" pointer-events="none">14%</text><rect class="bar-rect" x="412.2" y="149.3" width="19" height="66.7" rx="2" ry="2" fill="#2b8ec2" data-tip="Reform Party (November): 11%" /><text x="421.7" y="209.0" transform="rotate(-90 421.7 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">11%</text><rect class="bar-rect" x="434.2" y="137.2" width="19" height="78.8" rx="2" ry="2" fill="#064d73" data-tip="Reform Party (December): 13%" /><text x="443.7" y="209.0" transform="rotate(-90 443.7 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">13%</text><rect class="bar-rect" x="475.9" y="173.6" width="19" height="42.4" rx="2" ry="2" fill="#8fd0f2" data-tip="Parempoolsed (October): 7%" /><text x="485.4" y="209.0" transform="rotate(-90 485.4 209.0)" text-anchor="start" dominant-baseline="central" fill="#111111" font-size="11" font-weight="600" pointer-events="none">7%</text><rect class="bar-rect" x="497.9" y="179.6" width="19" height="36.4" rx="2" ry="2" fill="#2b8ec2" data-tip="Parempoolsed (November): 6%" /><text x="507.4" y="209.0" transform="rotate(-90 507.4 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">6%</text><rect class="bar-rect" x="519.9" y="179.6" width="19" height="36.4" rx="2" ry="2" fill="#064d73" data-tip="Parempoolsed (December): 6%" /><text x="529.4" y="209.0" transform="rotate(-90 529.4 209.0)" text-anchor="start" dominant-baseline="central" fill="#ffffff" font-size="11" font-weight="600" pointer-events="none">6%</text><rect class="bar-rect" x="561.6" y="203.9" width="19" height="12.1" rx="2" ry="2" fill="#8fd0f2" data-tip="Eesti 200 (October): 2%" /><text x="571.1" y="198.9" text-anchor="middle" fill="#111111" font-size="10.5" font-weight="600" pointer-events="none">2%</text><rect class="bar-rect" x="583.6" y="203.9" width="19" height="12.1" rx="2" ry="2" fill="#2b8ec2" data-tip="Eesti 200 (November): 2%" /><text x="593.1" y="198.9" text-anchor="middle" fill="#111111" font-size="10.5" font-weight="600" pointer-events="none">2%</text><rect class="bar-rect" x="605.6" y="203.9" width="19" height="12.1" rx="2" ry="2" fill="#064d73" data-tip="Eesti 200 (December): 2%" /><text x="615.1" y="198.9" text-anchor="middle" fill="#111111" font-size="10.5" font-weight="600" pointer-events="none">2%</text>
+    <text x="78.9" y="230.0" transform="rotate(-42 78.9 230.0)" text-anchor="end" fill="#222222" font-size="12.5">Center Party</text><text x="164.6" y="230.0" transform="rotate(-42 164.6 230.0)" text-anchor="end" fill="#222222" font-size="12.5">SDE</text><text x="250.3" y="230.0" transform="rotate(-42 250.3 230.0)" text-anchor="end" fill="#222222" font-size="12.5">Isamaa</text><text x="336.0" y="230.0" transform="rotate(-42 336.0 230.0)" text-anchor="end" fill="#222222" font-size="12.5">EKRE</text><text x="421.7" y="230.0" transform="rotate(-42 421.7 230.0)" text-anchor="end" fill="#222222" font-size="12.5">Reform Party</text><text x="507.4" y="230.0" transform="rotate(-42 507.4 230.0)" text-anchor="end" fill="#222222" font-size="12.5">Parempoolsed</text><text x="593.1" y="230.0" transform="rotate(-42 593.1 230.0)" text-anchor="end" fill="#222222" font-size="12.5">Eesti 200</text>
+  </svg>
+  <div class="chart-footer">Source: Emor</div>
+  <div class="tooltip" id="tip"></div>
+</div>
+<script>
+  (function() {
+    var tip = document.getElementById('tip');
+    var bars = document.querySelectorAll('.bar-rect');
+    bars.forEach(function(bar) {
+      bar.addEventListener('mouseenter', function(e) {
+        tip.textContent = bar.getAttribute('data-tip');
+        tip.style.opacity = '1';
+      });
+      bar.addEventListener('mousemove', function(e) {
+        tip.style.left = e.clientX + 'px';
+        tip.style.top = (e.clientY - 6) + 'px';
+      });
+      bar.addEventListener('mouseleave', function() {
+        tip.style.opacity = '0';
+      });
+    });
+  })();
+</script>
+</body>
+</html>
